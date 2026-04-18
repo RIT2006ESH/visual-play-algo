@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Sorting Visualizer</h1>
+    <div class="panel">
+        <label>
+            Algorithm
+            <select id="algorithm">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+            </select>
+        </label>
+
+        <label>
+            Size: <span id="sizeValue">30</span>
+            <input id="size" type="range" min="10" max="80" value="30">
+        </label>
+
+        <label>
+            Speed: <span id="speedValue">60</span> ms
+            <input id="speed" type="range" min="10" max="200" value="60">
+        </label>
+    </div>
+
+    <div id="container"></div>
+
+    <div class="controls">
+        <button id="generate">Generate</button>
+        <button id="play">Play</button>
+        <button id="pause">Pause</button>
+        <button id="step">Step</button>
+    </div>
+
+    <div id="stats">
+        <span>Comparisons: <strong id="comparisons">0</strong></span>
+        <span>Swaps: <strong id="swaps">0</strong></span>
+        <span>Status: <strong id="status">Idle</strong></span>
+        <span>Time Complexity: <strong id="complexity">-</strong></span>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
