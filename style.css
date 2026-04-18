@@ -1,0 +1,133 @@
+:root {
+    --bg-top: #f8f6f2;
+    --bg-bottom: #e8efe4;
+    --surface: #ffffffcc;
+    --text: #223;
+    --primary: #0b7a75;
+    --compare: #f3a712;
+    --swap: #d7263d;
+    --sorted: #2a9d8f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+    padding: 24px 16px 28px;
+}
+
+h1 {
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+.panel,
+.controls,
+#stats {
+    width: min(900px, 95vw);
+    background: var(--surface);
+    border: 1px solid #d2ddd0;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+    gap: 10px 14px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+select,
+input[type="range"],
+button {
+    width: 100%;
+}
+
+#container {
+    width: min(900px, 95vw);
+    height: min(52vh, 360px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #d2ddd0;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(20, 35, 25, 0.08);
+}
+
+.bar {
+    background-color: var(--primary);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.12s ease, background-color 0.12s ease;
+}
+
+.bar.compare {
+    background-color: var(--compare);
+}
+
+.bar.swap {
+    background-color: var(--swap);
+}
+
+.bar.sorted {
+    background-color: var(--sorted);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+#stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 8px;
+    font-size: 14px;
+}
+
+@media (max-width: 720px) {
+    .panel,
+    .controls,
+    #stats {
+        grid-template-columns: 1fr;
+    }
+}
